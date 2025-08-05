@@ -1,0 +1,23 @@
+<ion-content>
+  <div class="bienvenida">
+    <h2 class="ion-text-center">Únete a</h2>
+    <h1 class="ion-text-center">JAXTEC</h1>
+    <h4 class="ion-text-center">Regístrate</h4>
+  </div>
+
+  <div class="login">
+    <form (ngSubmit)="registrar()" #formulario="ngForm">
+      <ion-label>Correo electrónico</ion-label>
+      <ion-input [(ngModel)]="correo" name="correo" type="email" required></ion-input>
+
+      <br>
+
+      <ion-label>Contraseña</ion-label>
+      <ion-input [(ngModel)]="contrasena" name="contrasena" type="password" required></ion-input>
+    </form>
+  </div>
+
+  <div class="centrar">
+    <button class="guardar" type="submit" [disabled]="!formulario.valid" (click)="registrar()">Guardar</button>
+  </div>
+</ion-content>

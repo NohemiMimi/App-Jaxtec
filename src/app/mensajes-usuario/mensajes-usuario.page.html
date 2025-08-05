@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar class="titulo">
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<div class="mensaje">
+  <ion-buttons slot="start">
+      <ion-button (click)="Notificaciones()">
+          <img src="/assets/img/back.png" width="50" height="50">
+      </ion-button>
+    </ion-buttons>
+  <ion-title>Mensaje de {{ cliente?.nombre }}</ion-title>
+</div>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let linea of historial">
+  <ion-label>
+  <strong>{{ linea.de === adminCorreo ? nombreAdmin : nombreUsuario }}:</strong>
+  {{ linea.mensaje }}
+</ion-label>
+</ion-item>
+  </ion-list>
+
+  <ion-item>
+    <ion-input
+      placeholder="Escribe un mensaje..."
+      [(ngModel)]="mensaje"
+      (keyup.enter)="enviarMensaje()"
+    ></ion-input>
+    <ion-button class="enviar" slot="end" (click)="enviarMensaje()">Enviar</ion-button>
+  </ion-item>
+</ion-content>

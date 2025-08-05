@@ -1,0 +1,141 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">Pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<div class="back-button">
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/carrito"></ion-back-button>
+  </ion-buttons>
+</div>
+
+<ion-content class="ion-padding">
+  <!-- Resumen del pedido -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Resumen del pedido</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let producto of productos">
+          <ion-label>
+            <h2>{{ producto.nombre }}</h2>
+            <p>MXN {{ producto.precio | number:'1.2-2' }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+      <p><strong>Total:</strong> MXN {{ total | number:'1.2-2' }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Dirección -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Dirección de envío</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item *ngIf="direccionSeleccionada">
+        <ion-label>{{ direccionSeleccionada }}</ion-label>
+      </ion-item>
+      <ion-button class="boton" expand="block" (click)="abrirModalDireccion()">Seleccionar dirección</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Tarjeta -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Método de pago</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item *ngIf="tarjetaSeleccionada">
+        <ion-label>
+          <p>**** **** **** {{ tarjetaSeleccionada.numero.slice(-4) }}</p>
+          <small>{{ tarjetaSeleccionada.nombre }}</small>
+        </ion-label>
+      </ion-item>
+      <ion-button class="boton" expand="block" (click)="abrirModalTarjeta()">Seleccionar tarjeta</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Confirmar -->
+  <ion-button class="confirmarPedido" expand="block" (click)="confirmarPago()">
+    Confirmar pedido
+  </ion-button>
+</ion-content>
+
+<!-- Modal Dirección -->
+<ion-modal [isOpen]="mostrarModalDireccion" (didDismiss)="cerrarModalDireccion()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Dirección</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarModalDireccion()">Cerrar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-list>
+        <ion-item class="item-guardado" *ngFor="let dir of direcciones; let i = index">
+          <ion-label (click)="seleccionarDireccion(dir)">{{ dir }}</ion-label>
+          <ion-button fill="clear" color="danger" slot="end" (click)="eliminarDireccion(i)">
+            <img src="assets/img/borrar.png" alt="" width="20" height="22">
+          </ion-button>
+        </ion-item>
+      </ion-list>
+
+      <ion-item class="item-nuevo">
+        <ion-label position="floating">Nueva dirección</ion-label>
+        <ion-input [(ngModel)]="nuevaDireccion"></ion-input>
+      </ion-item>
+      <ion-button class="boton" expand="block" (click)="agregarDireccion()">Agregar dirección</ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- Modal Tarjeta -->
+<ion-modal [isOpen]="mostrarModalTarjeta" (didDismiss)="cerrarModalTarjeta()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Tarjeta</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarModalTarjeta()">Cerrar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-list>
+        <ion-item class="item-guardado" *ngFor="let card of tarjetas; let i = index">
+          <ion-label (click)="seleccionarTarjeta(card)">
+            <p>**** **** **** {{ card.numero.slice(-4) }}</p>
+            <small>{{ card.nombre }}</small>
+          </ion-label>
+          <ion-button fill="clear" color="danger" slot="end" (click)="eliminarTarjeta(i)">
+            <img src="assets/img/borrar.png" alt="" width="20" height="22">
+          </ion-button>
+        </ion-item>
+      </ion-list>
+
+      <ion-item class="item-nuevo">
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input [(ngModel)]="nuevaTarjeta.nombre"></ion-input>
+      </ion-item>
+      <ion-item class="item-nuevo">
+        <ion-label position="floating">Número</ion-label>
+        <ion-input [(ngModel)]="nuevaTarjeta.numero" maxlength="16"></ion-input>
+      </ion-item>
+      <ion-item class="item-nuevo">
+        <ion-label position="floating">Vencimiento</ion-label>
+        <ion-input [(ngModel)]="nuevaTarjeta.fecha"></ion-input>
+      </ion-item>
+      <ion-item class="item-nuevo">
+        <ion-label position="floating">CVV</ion-label>
+        <ion-input [(ngModel)]="nuevaTarjeta.cvv" type="password" maxlength="4"></ion-input>
+      </ion-item>
+
+      <ion-button class="boton" expand="block" (click)="agregarTarjeta()">Agregar tarjeta</ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>

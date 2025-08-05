@@ -1,0 +1,160 @@
+// ===== Colores de encabezados y menú principal =====
+.titulo {
+  --background: #183940;
+  --color: #EDAA25;
+}
+
+.menu {
+  --background: #327C8C;
+  --color: #ffffff;
+}
+
+.menu_desplegable {
+  --background: #327C8C;
+}
+
+// ===== Tipografía y encabezados =====
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 35px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+// ===== Enlaces del menú desplegable y navbar =====
+.desplegable {
+  text-decoration: none;
+  color: #183940;
+  padding: 0 10px;
+
+  &:hover {
+    color: #EDAA25;
+  }
+}
+
+.navbar {
+  color: white;
+  text-decoration: none;
+
+  &:hover {
+    color: #5CD7F2;
+  }
+}
+
+// ===== Diseño perfil usuario =====
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.imagen-usuario {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+// ===== Fondo general =====
+ion-content {
+  --background: #DCDFE8;
+}
+
+// ===== Sección Nosotros (adaptado al estilo de .proyectos) =====
+.nosotros {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  > div {
+    margin-bottom: 30px;
+  }
+
+  p {
+    text-align: justify;
+  }
+
+  img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    border-radius: 5px;
+    height: auto;
+  }
+}
+
+// Si tienes varias secciones con imágenes, puedes aplicar estos estilos opcionales:
+.seccion-nosotros,
+.equipo-nosotros {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  img {
+    max-width: 100%;
+    width: 150px;
+    height: auto;
+  }
+}
+
+// ===== Responsive Layout =====
+.barra-navegacion {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.boton-menu {
+  display: block;
+}
+
+.navbar-desktop {
+  display: none;
+}
+
+// ===== Media Queries =====
+@media (min-width: 768px) {
+  .menu-movil {
+    display: none !important;
+  }
+
+  .boton-menu {
+    display: none !important;
+  }
+
+  .navbar-desktop {
+    display: flex;
+    gap: 20px;
+    margin-left: 20px;
+    align-items: center;
+  }
+}
+
+@media (min-width: 992px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+}
+
+ion-page {
+  opacity: 0;
+  transform: translateX(100px);
+  animation: slideInFromRight 0.4s ease-out forwards;
+}
+
+@keyframes slideInFromRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+

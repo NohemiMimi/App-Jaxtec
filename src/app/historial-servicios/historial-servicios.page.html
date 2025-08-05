@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="irAlPerfil()">
+        <img src="/assets/img/back.png" width="50" height="50">
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Historial de Servicios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="servicios.length > 0; else sinServicios">
+    <ion-item *ngFor="let servicio of servicios">
+      <ion-icon name="construct-outline" slot="start"></ion-icon>
+      <ion-label>
+        <h2>{{ servicio.titulo }}</h2>
+        <p>{{ servicio.descripcion }}</p>
+        <p><strong>Fecha:</strong> {{ servicio.fecha }}</p>
+        <p><strong>Estado:</strong> {{ servicio.estado }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #sinServicios>
+    <ion-text color="medium">
+      <p>No tienes servicios realizados.</p>
+    </ion-text>
+  </ng-template>
+</ion-content>

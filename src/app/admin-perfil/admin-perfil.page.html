@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <h2 class="ion-text-center">JAXTEC</h2>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<div class="back-button">
+  <ion-buttons slot="start">
+      <ion-button (click)="Admin()">
+          <img src="/assets/img/back.png" width="50" height="50">
+      </ion-button>
+    </ion-buttons>
+</div>
+
+<ion-content class="ion-padding">
+  <div class="perfil">
+    <div class="usuario">
+      <img [src]="imagenPerfil || 'assets/img/user.png'" alt="Foto de perfil" class="imagen-perfil">
+      <h2>{{ nombreAdmin }}</h2>
+    </div>
+
+    <!-- Botones de editar perfil y cerrar sesión -->
+    <div class="buttons">
+      <button class="botones" expand="block" (click)="editarPerfil()">Editar perfil</button>
+      <button class="botones" expand="block" color="medium" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="irAlPerfil()">
+        <img src="/assets/img/back.png" width="50" height="50">
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Historial de Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="pedidos.length > 0; else sinPedidos">
+    <ion-item *ngFor="let pedido of pedidos">
+      <ion-icon name="cart-outline" slot="start"></ion-icon>
+      <ion-label>
+        <h2>Pedido #{{ pedido.numero }}</h2>
+        <p>{{ pedido.descripcion }}</p>
+        <p><strong>Fecha:</strong> {{ pedido.fecha }}</p>
+        <p><strong>Total:</strong> ${{ pedido.total }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #sinPedidos>
+    <ion-text color="medium">
+      <p>No tienes pedidos anteriores.</p>
+    </ion-text>
+  </ng-template>
+</ion-content>

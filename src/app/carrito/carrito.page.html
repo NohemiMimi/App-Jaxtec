@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">Mi carrito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<div class="back-button">
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/tienda"></ion-back-button>
+  </ion-buttons>
+</div>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <!-- Checkbox para seleccionar el producto -->
+    <ion-item *ngFor="let producto of carrito; let i = index">
+      <ion-checkbox slot="end" (ionChange)="toggleSeleccion(i, $event.detail.checked)"></ion-checkbox>
+      <ion-label>
+        <h2>{{ producto.nombre }}</h2>
+        <p>MXN {{ producto.precio | number:'1.2-2' }}</p>
+      </ion-label>
+
+      <!-- Botón para eliminar el producto -->
+      <ion-button class="eliminar" fill="clear" slot="end" (click)="eliminarProducto(i)">
+        Eliminar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <!-- Resumen de artículos y total -->
+  <div class="resumen-compra" style="text-align: right; margin-top: 1rem;">
+    <p><strong>Artículos seleccionados:</strong> {{ obtenerCantidadSeleccionada() }}</p>
+    <p><strong>Total:</strong> MXN {{ obtenerTotal() | number:'1.2-2' }}</p>
+  </div>
+
+  <!-- Botón para finalizar la compra -->
+  <ion-button class="comprar" expand="block" (click)="finalizarCompra()" style="margin-top: 10px;">
+    Finalizar compra
+  </ion-button>
+</ion-content>

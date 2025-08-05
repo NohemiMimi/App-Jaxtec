@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<div class="back">
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/admin" class="ion-text-center"></ion-back-button>
+    Clientes interesados
+  </ion-buttons>
+</div>
+
+<ion-content class="ion-padding">
+  <div *ngIf="clientes.length === 0" class="ion-text-center">
+    <p>No hay clientes interesados por el momento.</p>
+  </div>
+
+  <div *ngFor="let cliente of clientes; let i = index" class="tarjeta-cliente">
+    <h3>{{ cliente.nombre }}</h3>
+    <p><strong>Num. Tel:</strong> {{ cliente.telefono }}</p>
+    <p><strong>Mensaje:</strong> {{ cliente.mensaje }}</p>
+    
+    <button class="boton" (click)="mandarMensaje(cliente)">
+      Mandar mensaje
+    </button>
+
+    <button class="boton" (click)="marcarComoAtendido(i)">
+      Marcar como atendido
+    </button>
+  </div>
+</ion-content>

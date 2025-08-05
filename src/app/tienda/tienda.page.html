@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar class="titulo">
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Menú desplegable solo visible en móviles -->
+  <ion-menu contentId="main-content" class="menu-movil">
+    <ion-header>
+      <ion-toolbar class="menu_desplegable"></ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <a class="desplegable" href="/tabs/tab1">Proyectos</a> <br>
+      <a class="desplegable" href="/nosotros">Nosotros</a> <br>
+      <a class="desplegable" href="/tienda">Tienda</a> <br>
+      <a class="desplegable" href="/contactar">Contáctanos</a> <br>
+      <a class="desplegable" href="/mantenimiento">Mantenimiento</a> <br>
+      <a class="desplegable" href="/servicio">Servicio correctivo</a> <br>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page" id="main-content">
+    <ion-header>
+      <ion-toolbar class="menu">
+        <div class="barra-navegacion">
+          <!-- Botón menú móvil -->
+          <ion-buttons slot="start" class="boton-menu">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+
+          <!-- Navbar visible solo en pantallas grandes -->
+          <div class="navbar-desktop">
+            <a class="navbar" href="/tabs/tab1">Proyectos</a>
+            <a class="navbar" href="/nosotros">Nosotros</a>
+            <a class="navbar" href="/tienda">Tienda</a>
+            <a class="navbar" href="/contactar">Contáctanos</a>
+            <a class="navbar" href="/mantenimiento">Mantenimiento</a>
+            <a class="navbar" href="/servicio">Servicio correctivo</a>
+          </div>
+
+          <div class="perfil">
+            <p>{{ nombreUsuario }}</p>
+            <ion-button fill="clear" (click)="irAEditarPerfil()" style="padding: 0; margin: 0;">
+              <img [src]="imagenPerfil" alt="Imagen de perfil" class="imagen-usuario">
+            </ion-button>
+          </div>
+        </div>
+      </ion-toolbar>
+    </ion-header>
+
+    
+    <ion-content class="ion-padding fondo-blanco">
+      <h1 class="ion-text-center">Productos de calidad</h1>
+
+      <!-- Lista de productos -->
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6" sizeMd="4" *ngFor="let producto of productos">
+            <ion-card class="producto-card">
+              <img [src]="producto.imagen" alt="Imagen del producto" width="50%" height="250px">
+              <ion-card-content>
+                <h2>{{ producto.nombre }}</h2>
+                <p><strong>MXN {{ producto.precio | number:'1.2-2' }}</strong></p>
+                <div class="botones">
+                  <ion-button class="agregar" fill="clear" (click)="agregarAlCarrito(producto)">
+                    Agregar
+                  </ion-button>
+                  <ion-button fill="solid" color="warning" (click)="comprar(producto)">
+                    Comprar
+                  </ion-button>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+        <ion-fab-button (click)="verCarrito()">
+          <img src="assets/img/shopping-cart.png" alt="" height="30" width="30">
+          <ion-badge color="warning" *ngIf="cantidadEnCarrito > 0" class="badge">{{ cantidadEnCarrito }}</ion-badge>
+        </ion-fab-button>
+      </ion-fab>
+    </ion-content>
+  </div>
+</ion-content>

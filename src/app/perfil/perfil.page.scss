@@ -1,0 +1,69 @@
+ion-toolbar {
+  --background: #183940;
+  --color: #EDAA25;
+}
+
+.back-button {
+  background-color: #327C8C;
+  color: #ffffff;
+  padding: 5px;
+}
+
+.imagen-perfil {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover; 
+}
+
+
+ion-content {
+  --background: #327C8C;
+}
+
+h2 {
+  font-size: 35px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.perfil {
+  margin-top: 20px;
+}
+
+.usuario {
+  display: flex;
+  flex-direction: column;  /* 🔁 Imagen sobre nombre */
+  align-items: center;     /* 🔁 Centrado horizontal */
+  text-align: center;
+  color: #ffffff;
+  gap: 10px;
+}
+
+ion-item {
+  --background: #327C8C;
+  --color: #ffffff;
+  font-size: 20px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.botones {
+  background-color: #183940;
+  width: 100%;
+  padding: 15px;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.botones:hover {
+  background-color: #EDAA25;
+  color: black;
+}

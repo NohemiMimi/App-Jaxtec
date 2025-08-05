@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <h2 class="ion-text-center">Editar Perfil</h2>
+  </ion-toolbar>
+</ion-header>
+
+<div class="back-button">
+  <ion-buttons slot="start">
+    <ion-button (click)="Perfil()">
+      <img src="/assets/img/back.png" width="50" height="50">
+    </ion-button>
+  </ion-buttons>
+</div>
+
+<ion-content>
+
+  <div class="img" style="text-align: center;">
+    <!-- Muestra imagen previa si se selecciona, si no, usa imagen guardada o por defecto -->
+    <img [src]="imagenPreview || imagenPerfil || 'assets/img/user.png'"
+         alt="Imagen de perfil"
+         style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
+    <br>
+    <label for="fileInput" class="doc">Seleccionar imagen</label>
+    <input id="fileInput" type="file" accept="image/*" (change)="onFileSelected($event)" />
+  </div>
+
+  <ion-item lines="none">
+    <ion-label class="label" position="stacked">Nuevo nombre</ion-label>
+    <!-- Muestra el nombre actual y permite editarlo -->
+    <ion-input [(ngModel)]="nombre" placeholder="Ingresa tu nombre"></ion-input>
+  </ion-item>
+
+  <div style="text-align: center;">
+    <button (click)="guardarCambios()">Guardar</button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,292 @@
+/* ====== NAVBAR ====== */
+.titulo {
+  --background: #183940;
+  --color: #EDAA25;
+}
+
+.menu {
+  --background: #327C8C;
+  --color: #ffffff;
+}
+
+.menu_desplegable {
+  --background: #327C8C;
+}
+
+.barra-navegacion {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.boton-menu {
+  display: block;
+}
+
+.navbar-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .menu-movil {
+    display: none !important;
+  }
+
+  .boton-menu {
+    display: none !important;
+  }
+
+  .navbar-desktop {
+    display: flex;
+    gap: 20px;
+    margin-left: 20px;
+    align-items: center;
+  }
+}
+
+.navbar {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.navbar:hover {
+  color: #5CD7F2;
+}
+
+.desplegable {
+  text-decoration: none;
+  color: #183940;
+  padding: 0 10px;
+}
+
+.desplegable:hover {
+  color: #EDAA25;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.imagen-usuario {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+
+/* ====== FONDO GENERAL ====== */
+ion-content {
+  --background: #DCDFE8;
+}
+
+/* ====== FORMULARIO Y TEXTO ====== */
+
+form {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 20px;
+  border-radius: 5px;
+  margin: 15px auto;
+  width: 90%;
+  max-width: 600px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 35px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.texto {
+  max-width: 100%;
+  padding: 0 10px;
+  margin: 0 auto 20px auto;
+  line-height: 1.6;
+  text-align: justify;
+  font-size: 16px;
+}
+
+ion-item {
+  --background: transparent;
+  padding-inline: 0;
+  margin-bottom: 10px;
+}
+
+ion-item ion-label {
+  --color: #327C8C;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.input {
+  border: 1px solid #EDAA25;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ====== BOTÓN CON EFECTO DESLIZANTE ====== */
+button {
+  position: relative;
+  overflow: hidden;
+  background-color: #EDAA25;
+  color: #000000;
+  padding: 12px 40px;
+  border-radius: 10px;
+  font-size: 15px;
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: #327C8C;
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+button:hover::before {
+  left: 0;
+}
+
+button:hover {
+  color: white;
+}
+
+/* ====== CHECKBOXES Y OPCIONES ====== */
+.seleccion-label {
+  font-size: 18px;
+  color: #327C8C;
+  font-weight: 500;
+  text-align: left;
+}
+
+.checkbox-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0 10px;
+}
+
+.checkbox-label {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  color: #327C8C;
+  font-weight: 500;
+}
+
+.custom-checkbox {
+  --border-color: #EDAA25;
+  --checkmark-color: #ffffff;
+  --background: transparent;
+  --size: 24px;
+  --border-radius: 4px;
+
+  --checkbox-background-checked: #EDAA25;
+  --checkbox-border-color-checked: #EDAA25;
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  background-color: #183940;
+  color: white;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  text-align: center;
+  padding: 20px 10px;
+
+  .footer-section {
+    margin: 10px;
+    max-width: 300px;
+  }
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #EDAA25;
+  }
+
+  p {
+    margin: 5px 0;
+    font-size: 14px;
+  }
+
+  .iconos-redes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .redes {
+    background: #EDAA25;
+    padding: 15px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 40px;
+  }
+
+  .texto {
+    font-size: 18px;
+    padding: 0 40px;
+  }
+
+  .input {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  ion-item ion-label {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .footer-section {
+    max-width: 90%;
+  }
+}

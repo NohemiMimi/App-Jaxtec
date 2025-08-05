@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<div class="back-button">
+  <ion-buttons slot="start">
+      <ion-button (click)="Menu()">
+          <img src="/assets/img/back.png" width="50" height="50">
+      </ion-button>
+    </ion-buttons>
+</div>
+
+<ion-content class="ion-padding">
+  
+  <div class="perfil">
+    <div class="usuario">
+      <img [src]="imagenPerfil" alt="Foto de perfil" class="imagen-perfil">
+      <h2>{{ nombreUsuario }}</h2>
+    </div>
+
+    <!-- Notificaciones, pedidos y servicios -->
+    <div class="opciones">
+      <ion-item button lines="none" (click)="verNotificaciones()">
+        <img src="assets/img/notificacion.png" alt="" width="30" height="30" slot="start">
+        <ion-icon name="notifications-outline" slot="start"></ion-icon>
+        <ion-label>Notificaciones</ion-label>
+        <img src="assets/img/flecha.png" alt="" width="30" height="30" slot="end">
+      </ion-item>
+
+      <ion-item button lines="none" (click)="verPedidos()">
+        <img src="assets/img/bolsa.png" alt="" width="30" height="30" slot="start">
+        <ion-icon name="bag-outline" slot="start"></ion-icon>
+        <ion-label>Historial de pedidos</ion-label>
+        <img src="assets/img/flecha.png" alt="" width="30" height="30" slot="end">
+      </ion-item>
+
+      <ion-item button lines="none" (click)="verServicios()">
+        <img src="assets/img/historial.png" alt="" width="30" height="30" slot="start">
+        <ion-icon name="build-outline" slot="start"></ion-icon>
+        <ion-label>Historial de servicios</ion-label>
+        <img src="assets/img/flecha.png" alt="" width="30" height="30" slot="end">
+      </ion-item>
+    </div>
+
+    <!-- Botones de editar perfil y cerrar sesión -->
+    <div class="buttons">
+      <button class="botones" expand="block" (click)="editarPerfil()">Editar perfil</button>
+      <button class="botones" expand="block" color="medium" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </div>
+</ion-content>

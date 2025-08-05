@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar class="titulo">
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<div class="perfil">
+  <p>{{ nombreAdmin }}</p>
+  <ion-button fill="clear" (click)="EditarPerfil()" style="padding: 0; margin: 0;">
+<img [src]="imagenPerfil || 'assets/img/user.png'" class="imagen-usuario">
+  </ion-button>
+</div>
+
+
+<ion-content class="ion-padding">
+
+  <!-- Diferentes botones para ir a otras pantallas dependiendo el contenido que se busca ver -->
+  <div class="botones-admin">
+    <ion-button expand="block" class="boton-admin" (click)="irA('clientes')">
+      CLIENTES INTERESADOS
+    </ion-button>
+
+    <ion-button expand="block" class="boton-admin" (click)="irA('mantenimiento')">
+      MANTENIMIENTO
+    </ion-button>
+
+    <ion-button expand="block" class="boton-admin" (click)="irA('servicio')">
+      SERVICIO CORRECTIVO
+    </ion-button>
+
+    <ion-button expand="block" class="boton-admin" (click)="irA('admin-alta')">
+      NUEVOS PRODUCTOS
+    </ion-button>
+  </div>
+
+</ion-content>

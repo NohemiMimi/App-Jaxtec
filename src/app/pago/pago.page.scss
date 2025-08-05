@@ -1,0 +1,50 @@
+ion-toolbar {
+  --background: #183940;
+  --color: #EDAA25;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.back-button {
+  background-color: #327C8C;
+  color: #ffffff;
+  padding: 5px;
+}
+
+// Botones personalizados
+.boton {
+  --background: #EDAA25 !important;
+  --color: white !important;
+  --border-color: transparent !important;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.boton:hover {
+  --background: #327C8C !important;
+  --color: white !important;
+}
+
+.confirmarPedido {
+  --background: #327C8C;
+  --color: white;
+  margin-top: 50px;
+  border-radius: 10px;
+}
+
+.confirmarPedido:hover {
+  --background: #EDAA25;
+}
+
+// Diferenciar elementos guardados vs nuevos
+.item-guardado {
+  background-color: #f2f2f2;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.item-nuevo {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}

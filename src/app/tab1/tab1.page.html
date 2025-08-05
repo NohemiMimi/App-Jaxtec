@@ -1,17 +1,90 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+<ion-header>
+  <ion-toolbar class="titulo">
+    <h2 class="ion-text-center">JAXTEC</h2>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <!-- Menú desplegable SOLO visible en móviles -->
+  <ion-menu contentId="main-content" class="menu-movil">
+    <ion-header>
+      <ion-toolbar class="menu_desplegable"></ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <a class="desplegable" href="/tabs/tab1">Proyectos</a> <br>
+      <a class="desplegable" href="/nosotros">Nosotros</a> <br>
+      <a class="desplegable" href="/tienda">Tienda</a> <br>
+      <a class="desplegable" href="/contactar">Contáctanos</a> <br>
+      <a class="desplegable" href="/mantenimiento">Mantenimiento</a> <br>
+      <a class="desplegable" href="/servicio">Servicio correctivo</a> <br>
+    </ion-content>
+  </ion-menu>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div class="ion-page" id="main-content">
+    <ion-header>
+      <ion-toolbar class="menu">
+        <div class="barra-navegacion">
+          <!-- Botón menú móvil (oculto en pantallas grandes) -->
+          <ion-buttons slot="start" class="boton-menu">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+
+          <!-- Navegación horizontal visible solo en pantallas grandes -->
+          <div class="navbar-desktop">
+            <a class="navbar" href="/tabs/tab1">Proyectos</a>
+            <a class="navbar" href="/nosotros">Nosotros</a>
+            <a class="navbar" href="/tienda">Tienda</a>
+            <a class="navbar" href="/contactar">Contáctanos</a>
+            <a class="navbar" href="/mantenimiento">Mantenimiento</a>
+            <a class="navbar" href="/servicio">Servicio correctivo</a>
+          </div>
+
+          <div class="perfil">
+            <p>{{ nombreUsuario }}</p>
+            <ion-button fill="clear" (click)="irAEditarPerfil()" style="padding: 0; margin: 0;">
+              <img [src]="imagenPerfil" alt="Usuario" class="imagen-usuario">
+            </ion-button>
+          </div>
+        </div>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <h1 class="ion-text-center">Nuestros proyectos</h1>
+      <div class="proyectos">
+        <div>
+          <h3>Mantenimiento de autos</h3>
+          <p>Ofrecemos servicios de mantenimiento preventivo y correctivo para vehículos eléctricos, garantizando su
+            óptimo funcionamiento y prolongando su vida útil. Nuestro equipo técnico utiliza herramientas de última
+            generación para asegurar un servicio eficiente, seguro y ecológico. </p>
+          <div class="maquina">
+            <img src="assets/img/maquina.png" alt="">
+            <img src="assets/img/maquina2.png" alt="">
+          </div>
+
+        </div>
+
+        <div>
+          <h3>Conversión de autos a eléctricos</h3>
+          <p>Transformamos vehículos de combustión interna en autos completamente eléctricos, contribuyendo a la
+            reducción de emisiones contaminantes y promoviendo la movilidad sustentable. Utilizamos componentes de alta
+            calidad y tecnología avanzada para adaptar cada vehículo a las necesidades del cliente.</p>
+          <img src="assets/img/conversion.png" alt="">
+        </div>
+
+        <div>
+          <h3>Venta de piezas</h3>
+          <p>Comercializamos una amplia gama de piezas y componentes para vehículos eléctricos e híbridos, incluyendo
+            baterías, motores, controladores y cargadores. Nuestro catálogo está diseñado para satisfacer tanto a
+            talleres como a particulares que buscan calidad, durabilidad y eficiencia.</p>
+          <div class="piezas">
+            <img src="assets/img/pieza1.png" alt="">
+            <img src="assets/img/pieza2.png" alt="">
+            <img src="assets/img/pieza3.png" alt="">
+          </div>
+
+        </div>
+      </div>
+    </ion-content>
+  </div>
 </ion-content>

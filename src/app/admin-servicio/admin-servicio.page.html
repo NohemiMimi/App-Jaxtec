@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<div class="back">
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/admin" class="ion-text-center"></ion-back-button>
+    Servicio correctivo
+  </ion-buttons>
+</div>
+
+<ion-content class="ion-padding">
+  <div *ngIf="clientes.length === 0" class="ion-text-center">
+    <p>No hay solicitudes de servicio correctivo por el momento.</p>
+  </div>
+
+  <div *ngFor="let cliente of clientes; let i = index" class="tarjeta-cliente">
+    <p><strong>Marca:</strong> {{ cliente.marca }}</p>
+    <p><strong>Modelo:</strong> {{ cliente.modelo }}</p>
+    <p><strong>Placa:</strong> {{ cliente.placa }}</p>
+    <p><strong>Año:</strong> {{ cliente.anio }}</p>
+    <p><strong>Problema:</strong> {{ cliente.problema }}</p>
+    <p><strong>Estado del auto:</strong> {{ cliente.mov ? 'Puede moverse' : 'No puede moverse' }}</p>
+    <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+
+    <button class="boton" (click)="marcarComoAtendido(i)">
+      Marcar como atendido
+    </button>
+  </div>
+</ion-content>

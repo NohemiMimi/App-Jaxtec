@@ -1,0 +1,25 @@
+<ion-content>
+  <div class="bienvenida">
+    <h2 class="ion-text-center">Bienvenido a</h2>
+    <h1 class="ion-text-center">JAXTEC</h1>
+    <h4 class="ion-text-center">Inicia sesión</h4>
+  </div>
+
+  <div class="login">
+    <form>
+      <ion-label>Correo electrónico</ion-label>
+      <ion-input type="email" required [(ngModel)]="correo" name="correo"></ion-input>
+
+      <br>
+
+      <ion-label>Contraseña</ion-label>
+      <ion-input type="password" required [(ngModel)]="contrasena" name="contrasena"></ion-input>
+    </form>
+  </div>
+
+  <div class="centrar">
+    <button class="iniciar" (click)="iniciarSesion()">Siguiente</button>
+  </div>
+
+  <p class="cuenta">¿No tienes cuenta?&nbsp;<a href="/registro">crea una aquí</a></p> 
+</ion-content>

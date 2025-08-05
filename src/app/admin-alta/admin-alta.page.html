@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<div class="back">
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/admin" class="ion-text-center"></ion-back-button>
+    Productos nuevos
+  </ion-buttons>
+</div>
+
+
+<ion-content class="contenido">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Productos Agregados</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="header">
+          <ion-col size="3"><strong>Imagen</strong></ion-col>
+          <ion-col size="5"><strong>Nombre</strong></ion-col>
+          <ion-col size="2"><strong>Precio</strong></ion-col>
+          <ion-col size="2"><strong>Eliminar</strong></ion-col>
+        </ion-row>
+
+        <ion-row *ngFor="let producto of productos; let i = index">
+          <ion-col size="3">
+            <img [src]="producto.imagen" class="imagen-preview" />
+          </ion-col>
+          <ion-col size="5">{{ producto.nombre }}</ion-col>
+          <ion-col size="2">${{ producto.precio }}</ion-col>
+          <ion-col size="2">
+            <ion-button fill="clear" color="danger" size="small" (click)="eliminarProducto(i)">
+              <img src="assets/img/borrar.png" alt="" height="26px" width="25px">
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="boton-subir">
+    <ion-button expand="block"  (click)="subirProductos()" [disabled]="productos.length === 0">
+      Subir Productos
+    </ion-button>
+  </div>
+
+  <!-- Botón flotante -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="abrirModal()">
+      <img src="assets/img/more.png" alt="" height="45px" width="43px">
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Modal -->
+  <ion-modal [isOpen]="modalAbierto" (didDismiss)="cerrarModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar class="modal-toolbar">
+          <ion-title>Agregar Producto</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModal()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+
+        <ion-item>
+          <ion-label position="stacked">Imagen del producto</ion-label>
+          <input type="file" (change)="onImageSelected($event)" />
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Nombre</ion-label>
+          <ion-input [(ngModel)]="nuevoProducto.nombre"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Precio</ion-label>
+          <ion-input type="number" [(ngModel)]="nuevoProducto.precio"></ion-input>
+        </ion-item>
+
+        <ion-button class="modal-button" expand="block" (click)="agregarProducto()" [disabled]="!nuevoProducto.nombre || !nuevoProducto.precio || !nuevoProducto.imagen">
+          Agregar Producto
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

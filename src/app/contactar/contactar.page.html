@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar class="titulo">
+    <h2 class="ion-text-center">JAXTEC</h2>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Menú desplegable SOLO visible en móviles -->
+  <ion-menu contentId="main-content" class="menu-movil">
+    <ion-header>
+      <ion-toolbar class="menu_desplegable"></ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <a class="desplegable" href="/tabs/tab1">Proyectos</a> <br>
+      <a class="desplegable" href="/nosotros">Nosotros</a> <br>
+      <a class="desplegable" href="/tienda">Tienda</a> <br>
+      <a class="desplegable" href="/contactar">Contáctanos</a> <br>
+      <a class="desplegable" href="/mantenimiento">Mantenimiento</a> <br>
+      <a class="desplegable" href="/servicio">Servicio correctivo</a> <br>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page" id="main-content">
+    <ion-header>
+      <ion-toolbar class="menu">
+        <div class="barra-navegacion">
+          <ion-buttons slot="start" class="boton-menu">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+
+          <div class="navbar-desktop">
+            <a class="navbar" href="/tabs/tab1">Proyectos</a>
+            <a class="navbar" href="/nosotros">Nosotros</a>
+            <a class="navbar" href="/tienda">Tienda</a>
+            <a class="navbar" href="/contactar">Contáctanos</a>
+            <a class="navbar" href="/mantenimiento">Mantenimiento</a>
+            <a class="navbar" href="/servicio">Servicio correctivo</a>
+          </div>
+
+          <div class="perfil">
+            <p>{{ nombreUsuario }}</p>
+            <ion-button fill="clear" (click)="irAEditarPerfil()" style="padding: 0; margin: 0;">
+              <img [src]="imagenPerfil" alt="Imagen de perfil" class="imagen-usuario">
+            </ion-button>
+          </div>
+        </div>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <form>
+        <h1>¡Contáctanos!</h1>
+        <p class="texto">Si te interesa transformar tu carro a un carro eléctrico, no lo pienses dos veces. Llena estos
+          datos y nos pondremos en contacto contigo.</p>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Nombre completo</ion-label>
+          <ion-input class="input" type="text" [(ngModel)]="nombre" name="nombre" required></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Número de teléfono</ion-label>
+          <ion-input class="input" type="tel" [(ngModel)]="telefono" name="telefono" required></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Mensaje</ion-label>
+          <ion-input class="input" type="text" [(ngModel)]="mensaje" name="mensaje" required></ion-input>
+        </ion-item>
+
+        <button type="button" (click)="enviarFormulario()">Enviar</button>
+      </form>
+
+      <footer class="footer">
+        <div>
+          <h3>Donde nos encontramos</h3>
+          <p>Ignacio N. Marín #118 Fraccionamiento Modelo,<br>
+            Aguascalientes, Ags. C.P. 20080</p>
+        </div>
+
+        <div>
+          <h3>Redes sociales</h3>
+          <div class="iconos-redes">
+
+            <button class="redes">
+              <a href="https://www.facebook.com/profile.php?id=61555415761446" target="_blank"
+                rel="noopener noreferrer">
+                <img src="assets/img/face.png" alt="Facebook" width="40" height="40">
+              </a>
+            </button>
+
+          </div>
+        </div>
+
+        <div>
+          <h3>Número de contacto</h3>
+          <p>(449) 155-1806</p>
+          <p>(556) 903-6122</p>
+        </div>
+      </footer>
+    </ion-content>
+  </div>
+</ion-content>
