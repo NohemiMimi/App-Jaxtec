@@ -69,7 +69,6 @@ export class MensajesPage implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.historial = []; // Limpiar historial
-    this.cargarHistorial();
 
     this.datosService.obtenerUsuario(this.adminCorreo).subscribe(res => {
       this.nombreAdmin = res?.nombre || 'Admin';
@@ -79,39 +78,7 @@ export class MensajesPage implements OnInit, AfterViewInit {
       this.nombreUsuario = res?.nombre || 'Usuario';
     });
 
-    this.datosService.onMensaje((mensaje: any) => {
-      if (
-        mensaje?.de && mensaje?.para && mensaje?.mensaje &&
-        (
-          (mensaje.de === this.adminCorreo && mensaje.para === this.usuarioCorreo) ||
-          (mensaje.de === this.usuarioCorreo && mensaje.para === this.adminCorreo)
-        )
-      ) {
-        this.historial.push(mensaje);
-      }
-    });
-  }
-
-  cargarHistorial() {
-    this.datosService.obtenerHistorial(this.adminCorreo, this.usuarioCorreo).subscribe((res) => {
-      this.historial = res;
-    });
-  }
-
-  enviarMensaje() {
-    const texto = this.mensaje.trim();
-    if (!texto) return;
-
-    this.datosService.enviarMensaje(this.adminCorreo, this.usuarioCorreo, texto).subscribe(() => {
-      const nuevoMensaje = {
-        de: this.adminCorreo,
-        para: this.usuarioCorreo,
-        mensaje: texto,
-        timestamp: new Date().toISOString()
-      };
-      this.historial.push(nuevoMensaje);
-      this.mensaje = '';
-    });
+    
   }
 
   ngAfterViewInit() {

@@ -1,24 +1,21 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { io, Socket } from 'socket.io-client';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class DatosService {
   private apiUrl = 'https://api-jaxtec.onrender.com';
-  private socket: Socket;
-
+  
   private carrito: any[] = [];
 
   // ✅ Subject para emitir datos del usuario
   private usuarioSubject = new BehaviorSubject<any>(null);
   public usuario$ = this.usuarioSubject.asObservable();
 
-  constructor(private http: HttpClient) {
-    this.socket = io(this.apiUrl);  // Conexión WebSocket
-  }
+  constructor(private http: HttpClient) {}
 
   obtenerProductos(): Observable<any> {
     return this.http.get(`${this.apiUrl}/productos`);
@@ -201,19 +198,6 @@ export class DatosService {
 
   obtenerHistorialCorrectivos(correo: string) {
     return this.http.get(`${this.apiUrl}/historial_correctivos/${correo}`);
-  }
-
-  enviarMensaje(de: string, para: string, mensaje: string): Observable<{ mensaje: string }> {
-    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/enviar_mensaje`, { de, para, mensaje });
-  }
-
-  obtenerHistorial(correo1: string, correo2: string): Observable<any[]> {
-    return this.http.post<any[]>(`${this.apiUrl}/historial_mensajes`, { correo1, correo2 });
-  }
-
-  // ✅ Escuchar nuevos mensajes desde backend
-  onMensaje(callback: (mensaje: any) => void) {
-    this.socket.on("nuevo_mensaje", callback);
   }
 
  obtenerMantenimientoHistorial(correo: string): Observable<any> {

@@ -59,7 +59,7 @@ export class RegistroPage implements AfterViewInit {
       buttons: ['OK']
     });
     await alert.present();
-    await alert.onDidDismiss(); // Espera a que el usuario cierre la alerta
+    //await alert.onDidDismiss(); 
   }
 
   registrar() {
@@ -91,7 +91,7 @@ export class RegistroPage implements AfterViewInit {
           await this.mostrarAlerta('Registrado', res.mensaje || 'Usuario registrado correctamente');
 
           console.log('Navegando al login...');
-          this.router.navigate(['/login']); // 🔁 Aquí ya debe redirigir bien
+          this.router.navigate(['/login']); 
         }
 
         this.registrando = false;

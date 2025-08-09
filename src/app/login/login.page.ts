@@ -35,7 +35,7 @@ export class LoginPage {
     this.correo = '';
     this.contrasena = '';
     localStorage.removeItem('correoUsuario');
-    localStorage.removeItem('rolUsuario'); // Limpiamos también el rol
+    localStorage.removeItem('rolUsuario'); // 
     this.datosService.limpiarUsuario();
 
     requestAnimationFrame(() => {
@@ -75,7 +75,7 @@ export class LoginPage {
 
         // Redirigir según el rol
         if (res.rol === 'admin') {
-          this.router.navigate(['/admin']); // 👈 Asegúrate de que esta ruta exista
+          this.router.navigate(['/admin']); 
         } else {
           this.router.navigate(['/tabs/tab1']);
         }

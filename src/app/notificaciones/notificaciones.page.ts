@@ -50,16 +50,6 @@ export class NotificacionesPage implements AfterViewInit {
           nombre: 'Administrador'
         }
       },
-      {
-        tipo: 'compra',
-        titulo: 'Compra exitosa',
-        descripcion: 'Tu pedido #1 fue confirmado.',
-      },
-      {
-        tipo: 'servicio',
-        titulo: 'Servicio completado',
-        descripcion: 'Tu vehículo ya fue atendido.',
-      },
     ];
   }
 
